@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CODE FORGE - Livebeat '25</title>
+
+    <style>
+        /* 🌐 Base Styles */
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6e6fa, #f8f9ff);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* 🧭 Header Section */
+        header {
+            background: linear-gradient(90deg, #08294d, #0098ff);
+            color: white;
+            padding: 35px 0;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15), transparent 60%);
+            z-index: 0;
+        }
+
+        .header-container {
+            position: relative;
+            z-index: 2;
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .iea-logo {
+            height: 120px;
+            width: auto;
+            filter: drop-shadow(0 0 6px rgba(255,255,255,0.5));
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .header-text p {
+            margin: 6px 0;
+        }
+
+        .livebeat-tag {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffdf00;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.8);
+            margin-top: 8px;
+            display: block;
+            animation: glow 1.8s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 8px #ffdf00; }
+            100% { text-shadow: 0 0 18px #fff480; }
+        }
+
+        marquee {
+            margin-top: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px;
+            border-radius: 8px;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        /* 🧭 Navigation */
+        nav {
+            background: white;
+            text-align: center;
+            padding: 18px 0;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 950px;
+        }
+
+        nav a {
+            color: #0d4b74;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 600;
+            font-size: 1.15rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: -4px;
+            left: 0;
+            background-color: #00bfff;
+            transition: 0.3s ease;
+            border-radius: 3px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #0077cc;
+        }
+
+        /* 📦 Sections */
+        section {
+            padding: 40px;
+            margin: 25px auto;
+            max-width: 950px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+
+        section h2 {
+            color: #0d4b74;
+            font-size: 1.9rem;
+            margin-bottom: 15px;
+            border-left: 6px solid #00bfff;
+            padding-left: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #00bfff;
+            font-weight: bold;
+        }
+
+        /* 🚀 Start Buttons */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .start-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #0d4b74, #00bfff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 14px rgba(13,75,116,0.3);
+        }
+
+        .start-btn:hover:not([disabled]) {
+            background: linear-gradient(90deg, #0066cc, #00bfff);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 18px rgba(0, 191, 255, 0.4);
+        }
+
+        .start-note {
+            text-align: center;
+            font-size: 1rem;
+            color: #444;
+            margin-top: 12px;
+        }
+
+        .hint {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* 📞 Contact */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-info li {
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info li strong {
+            color: #0d4b74;
+        }
+
+        .insta-link {
+            text-decoration: none;
+            color: #00bfff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .insta-link:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 14px 0;
+            background: linear-gradient(90deg, #ffffff, #f0f9ff);
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+            margin-top: 50px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            .iea-logo {
+                margin-bottom: 10px;
+            }
+
+            .header-text h1 {
+                font-size: 2rem;
+            }
+
+            .livebeat-tag {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .start-btn {
+                width: 100%;
+            }
+
+            .livebeat-tag {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🏛 Header -->
+    <header>
+        <div class="header-container">
+            <img src="./iea_logo-removebg-preview.png" alt="IEA Logo" class="iea-logo">
+            <div class="header-text">
+               <h1 style="font-family: 'Orbitron', sans-serif; font-size: 48px; color: white; letter-spacing: 3px; text-shadow: 2px 2px 5px #ffb6c1;">
+  CODE FORGE
+</h1>
+                <p>Presented by Department of Instrumentation Engineering, MIT Campus, Anna University</p>
+                <p class="livebeat-tag">LIVEBEAT '25</p>
+                <marquee behavior="scroll" direction="left" scrollamount="6" style="color:white; font-size:18px; font-weight:bold;">
+                    📅 Reporting Date: 25/10/2025 &nbsp;&nbsp;&nbsp; ⏰ Reporting Time: 10:30 AM
+                </marquee>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🧭 Navigation -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#structure">Event Structure</a>
+        <a href="#rules">Rules</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- 📖 About -->
+    <section id="about">
+        <h2>📖 About CODE FORGE</h2>
+        <p>
+            <strong>CODE FORGE</strong> is an exciting coding event where participants test their programming skills by solving challenging problems within a limited time. It’s a platform to showcase your logic, creativity, and coding prowess while competing with the best minds on campus.
+        </p>
+        <p>
+            Languages include <strong>C, C++, Python, Java, JavaScript</strong> and more — with thrilling rounds designed to push your limits. Winners receive <strong>exciting cash prizes</strong> and recognition from the Department of Instrumentation Engineering.
+        </p>
+    </section>
+
+    <!-- ⚔️ Structure -->
+    <section id="structure">
+        <h2>⚔️ Event Structure</h2>
+        <ul>
+            <li><strong>Date:</strong> 25/10/2025</li>
+            <li><strong>Time:</strong> 10:30 AM</li>
+            <li><strong>Total Rounds:</strong> 2</li>
+            <li><strong>Round 1:</strong> 2 coding questions (Q1 – 40 points, Q2 – 60 points), 45 minutes </li>
+            <li><strong>Final Round:</strong> 1 coding question, 30 minutes</li>
+        </ul>
+
+        <div class="btn-row">
+            <button class="start-btn" id="round1-btn" data-hackerrank-url="https://www.hackerrank.com/code-forge-2025">Start Round 1</button>
+            <button class="start-btn" id="round2-btn" data-hackerrank-url="https://www.hackerrank.com/decode-the-encoded-string">Start Final Round</button>
+        </div>
+
+        <div class="start-note">Round 2 is accessible only to shortlisted participants — a password will be required.</div>
+        <div class="hint">If you are shortlisted, use the access code provided by organizers to enter the Final Round.</div>
+    </section>
+
+    <!-- 📜 Rules -->
+    <section id="rules">
+        <h2>📜 Rules</h2>
+        <ul>
+            <li>Participants can code in any supported language — C, C++, C#, Python, Java, or JavaScript.</li>
+            <li>Each participant must compete by their own problem-solving knowledge; external assistance is not allowed.</li>
+            <li>Total time for Round 1 is 45 minutes, and for the Final Round is 30 minutes.</li>
+            <li>Solutions will be judged based on correctness, efficiency, and code clarity.</li>
+            <li>Use of AI tools, internet resources, or plagiarism is strictly prohibited — violations will lead to disqualification.</li>
+        </ul>
+    </section>
+
+    <!-- 📞 Contact -->
+    <section id="contact">
+        <h2>&#128241; Contact</h2>
+        <ul class="contact-info">
+            <li><strong>Bharath R:</strong> +91 74180 99057</li>
+            <li><strong>Daphne Starina J:</strong> +91 93456 31936</li>
+        </ul>
+        <p>
+            Follow us on Instagram:
+            <a class="insta-link" href="https://instagram.com/IEA_MIT" target="_blank" rel="noopener noreferrer">@IEA_MIT</a>
+        </p>
+    </section>
+
+    <!-- ⚙️ Footer -->
+    <footer>
+        <p>&copy; 2025 Department of Instrumentation Engineering, MIT Campus, Anna University</p>
+    </footer>
+
+    <!-- 🧠 Script -->
+    <script>
+        (function () {
+            const FINAL_ROUND_ACCESS_CODE = 'CF2025';
+            const round1Btn = document.getElementById('round1-btn');
+            const round2Btn = document.getElementById('round2-btn');
+
+            function openUrl(url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+
+            round1Btn.addEventListener('click', function () {
+                const url = this.getAttribute('data-hackerrank-url');
+                if (url.trim()) openUrl(url);
+                else alert('Round 1 link is not configured.');
+            });
+
+            round2Btn.addEventListener('click', function () {
+                const url = this.getAttribute('data-hackerrank-url');
+                if (!url.trim()) return alert('Final Round link is not configured.');
+                const userInput = prompt('Enter access code for Final Round:');
+                if (userInput === null) return;
+                if (String(userInput).trim().toUpperCase() === FINAL_ROUND_ACCESS_CODE.toUpperCase()) openUrl(url);
+                else alert('Incorrect access code. If you believe this is an error, contact the organizers.');
+            });
+        })();
+    </script>
+
+</body>
+</html>
